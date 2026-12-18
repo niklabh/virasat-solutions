@@ -399,6 +399,7 @@ ul, ol { padding-left: 1.2em; }
 .subnav a:hover, .subnav a.active { color: var(--navy); border-bottom-color: var(--gold); }
 
 .product-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.spec-block + .product-list { margin-top: 2.5rem; }
 .product {
   background: var(--white); border: 1px solid var(--grey);
   display: flex; flex-direction: column;
