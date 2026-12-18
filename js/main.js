@@ -1,0 +1,229 @@
+/* =========================================================
+   Virasat Solutions: site interactions
+   ========================================================= */
+
+/**
+ * ENQUIRY FORM DELIVERY
+ * ---------------------
+ * GitHub Pages cannot run server code, so form submissions go to a
+ * free form service. To activate:
+ *   1. Go to https://web3forms.com, enter virasatsolutions.india@gmail.com
+ *      and copy the Access Key that is emailed to you.
+ *   2. Paste it into `accessKey` below and publish.
+ * Until a key is set, "Send Enquiry" opens the visitor's email app with
+ * the enquiry pre-filled and addressed to `email`.
+ */
+const SITE = {
+  accessKey: "",
+  endpoint: "https://api.web3forms.com/submit",
+  email: "virasatsolutions.india@gmail.com",
+};
+
+document.documentElement.classList.add("js");
+
+/* ---------- Active navigation ---------- */
+(() => {
+  const page = location.pathname.split("/").pop() || "index.html";
+  const productPages = ["archival-boxes.html", "folders-enclosures.html", "photo-storage.html"];
+  document.querySelectorAll(".site-nav a, .subnav a").forEach((a) => {
+    const href = a.getAttribute("href");
+    if (href === page || (href === "index.html" && page === "")) a.setAttribute("aria-current", "page");
+    if (href === "products.html" && productPages.includes(page)) a.setAttribute("aria-current", "page");
+  });
+})();
+
+/* ---------- Header shadow ---------- */
+const header = document.querySelector(".site-header");
+const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 8);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+/* ---------- Mobile navigation ---------- */
+const toggle = document.querySelector(".nav-toggle");
+const nav = document.getElementById("site-nav");
+if (toggle && nav) {
+  const setNav = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    nav.classList.toggle("open", open);
+  };
+  toggle.addEventListener("click", () => setNav(toggle.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
+}
+
+/* ---------- Reveal on scroll ---------- */
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const sibs = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
+      el.style.transitionDelay = `${Math.min(sibs.indexOf(el), 5) * 70}ms`;
+      el.classList.add("visible");
+      io.unobserve(el);
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("visible"));
+}
+
+/* ---------- Section sub-navigation highlight (product & knowledge pages) ---------- */
+const spyLinks = [...document.querySelectorAll(".subnav a[href^='#'], .kc-toc a[href^='#']")];
+if (spyLinks.length) {
+  const targets = spyLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const spy = () => {
+    let current = targets[0]?.id;
+    targets.forEach((t) => { if (t.getBoundingClientRect().top < 200) current = t.id; });
+    spyLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${current}`));
+  };
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+}
+
+/* ---------- Product image thumbnails ---------- */
+document.querySelectorAll(".product .thumbs").forEach((strip) => {
+  const main = strip.parentElement.querySelector(".main-img");
+  strip.querySelectorAll("button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      main.src = btn.dataset.full;
+      main.alt = btn.querySelector("img").alt;
+      main.closest("button").dataset.full = btn.dataset.full;
+      strip.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    });
+  });
+});
+
+/* ---------- Lightbox ---------- */
+const lightbox = document.getElementById("lightbox");
+if (lightbox && typeof lightbox.showModal === "function") {
+  const lbImg = lightbox.querySelector("img");
+  const lbCap = lightbox.querySelector("p");
+  document.querySelectorAll("[data-lightbox]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      lbImg.src = btn.dataset.full || img.src;
+      lbImg.alt = img.alt;
+      lbCap.textContent = btn.dataset.caption || img.alt;
+      lightbox.showModal();
+    });
+  });
+  lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.close(); });
+}
+
+/* ---------- Enquire about a specific product ---------- */
+document.querySelectorAll("[data-product]").forEach((a) => {
+  a.addEventListener("click", () => {
+    try { sessionStorage.setItem("vs-product", a.dataset.product); } catch (_) { /* storage unavailable */ }
+  });
+});
+
+/* ---------- Footer year ---------- */
+document.querySelectorAll(".year").forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+/* ---------- Enquiry form ---------- */
+const form = document.getElementById("enquiry-form");
+if (form) {
+  const statusBox = form.querySelector(".form-status");
+  const submitBtn = form.querySelector("button[type='submit']");
+
+  // Prefill from "Enquire" buttons on product pages (?product=... or stored value)
+  const params = new URLSearchParams(location.search);
+  let preset = params.get("product");
+  if (!preset) { try { preset = sessionStorage.getItem("vs-product"); sessionStorage.removeItem("vs-product"); } catch (_) { preset = null; } }
+  if (preset && form.elements.message && !form.elements.message.value) {
+    form.elements.message.value = `I would like a quotation for: ${preset}\n\nQuantity / sizes required: `;
+  }
+
+  const validators = {
+    name: (v) => (v.trim().length >= 2 ? "" : "Please enter your name."),
+    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Please enter a valid email address."),
+    phone: (v) => {
+      const d = v.replace(/\D/g, "");
+      return d.length >= 10 && d.length <= 13 ? "" : "Please enter a valid contact number.";
+    },
+    message: (v) => (v.trim().length >= 10 ? "" : "Please describe your query (at least 10 characters)."),
+  };
+
+  const validateField = (input) => {
+    const msg = validators[input.name](input.value);
+    const field = input.closest(".field");
+    field.classList.toggle("invalid", Boolean(msg));
+    field.querySelector(".error").textContent = msg;
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    return !msg;
+  };
+
+  Object.keys(validators).forEach((name) => {
+    const input = form.elements[name];
+    input.addEventListener("blur", () => validateField(input));
+    input.addEventListener("input", () => { if (input.closest(".field").classList.contains("invalid")) validateField(input); });
+  });
+
+  const showStatus = (type, html) => { statusBox.className = `form-status ${type}`; statusBox.innerHTML = html; };
+  const setLoading = (on) => {
+    submitBtn.classList.toggle("is-loading", on);
+    submitBtn.querySelector(".btn-label").textContent = on ? "Sending…" : "Send Enquiry";
+  };
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    statusBox.textContent = "";
+    statusBox.className = "form-status";
+    if (form.elements.botcheck && form.elements.botcheck.checked) return;
+
+    const ok = Object.keys(validators).map((n) => validateField(form.elements[n]));
+    if (ok.includes(false)) { form.querySelector(".invalid input, .invalid textarea").focus(); return; }
+
+    const fd = new FormData(form);
+    const d = {
+      name: fd.get("name").trim(),
+      organisation: (fd.get("organisation") || "").trim(),
+      email: fd.get("email").trim(),
+      phone: fd.get("phone").trim(),
+      interest: fd.get("interest") || "",
+      message: fd.get("message").trim(),
+    };
+    const subject = `Website enquiry: ${d.name}${d.organisation ? ` (${d.organisation})` : ""}`;
+    const first = esc(d.name.split(" ")[0]);
+
+    if (!SITE.accessKey) {
+      const body = [
+        `Name: ${d.name}`,
+        `Organisation: ${d.organisation || "-"}`,
+        `Email: ${d.email}`,
+        `Contact no.: ${d.phone}`,
+        `Enquiry about: ${d.interest || "-"}`,
+        "",
+        d.message,
+      ].join("\n");
+      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showStatus("success", `Thank you, ${first}. Your email app should now open with your enquiry ready to send. If it does not, please write to <a href="mailto:${SITE.email}">${SITE.email}</a>.`);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const payload = new FormData();
+      payload.append("access_key", SITE.accessKey);
+      payload.append("subject", subject);
+      payload.append("from_name", "Virasat Solutions website");
+      payload.append("replyto", d.email);
+      Object.entries(d).forEach(([k, v]) => payload.append(k, v));
+      const res = await fetch(SITE.endpoint, { method: "POST", body: payload, headers: { Accept: "application/json" } });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error(json.message || `HTTP ${res.status}`);
+      form.reset();
+      showStatus("success", `<strong>Thank you, ${first}.</strong> We have received your enquiry and will respond shortly.`);
+    } catch (err) {
+      console.error("Enquiry form error:", err);
+      showStatus("error-msg", `Sorry, your message could not be sent just now. Please email <a href="mailto:${SITE.email}">${SITE.email}</a> or message us on WhatsApp.`);
+    } finally {
+      setLoading(false);
+    }
+  });
+}
