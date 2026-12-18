@@ -1,4 +1,6 @@
+# Virasat Solutions: all pages may be crawled.
 User-agent: *
 Allow: /
+Disallow: /404.html
 
 Sitemap: https://virasatsolutions.in/sitemap.xml

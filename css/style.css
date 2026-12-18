@@ -589,7 +589,7 @@ a.contact-card:hover { border-color: var(--gold); box-shadow: var(--shadow-sm); 
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.4fr; gap: 3rem; padding: 80px 28px 56px; }
 .footer-brand img { width: 92px; height: 92px; margin-bottom: 1.2rem; }
 .footer-brand p { max-width: 22rem; }
-.site-footer h4 { font-family: var(--font-caps); font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.3rem; font-weight: 600; }
+.site-footer .footer-title { font-family: var(--font-caps); font-size: .8rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.3rem; font-weight: 600; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
 .site-footer a { color: rgba(248, 244, 236, .78); text-decoration: none; }
 .site-footer a:hover { color: var(--gold-soft); }

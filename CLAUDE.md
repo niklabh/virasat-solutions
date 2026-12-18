@@ -12,6 +12,7 @@ This is the plain static website for Virasat Solutions (HTML, CSS and vanilla JS
 - **No shopping cart, prices or payment features.** The site works on enquiries only.
 - **Images:** convert to WebP (see `README.md`). Never commit the large originals. `clientdata/` is git-ignored and private.
 - When adding a page, also add it to `sitemap.xml` and to the footer and nav where relevant.
+- **SEO:** each page has a unique `<title>` (60 characters or fewer) and meta description (160 or fewer), repeated in the `og:` and `twitter:` tags and in the page's JSON-LD block (which also holds its breadcrumb). Keep them in sync when you change one. Share images are 1200×630 JPEGs in `assets/img/og/` (default: `assets/img/brand/og-image.jpg`). When adding product photos, add them to that page's entry in `sitemap.xml` too.
 - Keep it mobile-friendly. Check widths of about 375px and 1280px.
 
 ## Business details (single source of truth)

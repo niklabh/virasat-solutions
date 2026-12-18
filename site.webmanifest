@@ -1,0 +1,13 @@
+{
+  "name": "Virasat Solutions",
+  "short_name": "Virasat",
+  "description": "Archival storage and preservation materials, Navi Mumbai.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F8F4EC",
+  "theme_color": "#02283F",
+  "icons": [
+    { "src": "assets/img/brand/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/img/brand/logo-600.png", "sizes": "600x600", "type": "image/png" }
+  ]
+}
