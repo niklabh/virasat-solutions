@@ -53,12 +53,28 @@ Pushing to `main` publishes the site automatically through GitHub Pages.
 
 ## Enquiry form
 
-GitHub Pages cannot run server code, so the form has two buttons and needs no backend:
+The contact form has two buttons:
 
 - **Send on WhatsApp** opens WhatsApp (app or web) with the enquiry typed out, ready to send to +91 98117 52604.
-- **Send by Email** opens a Gmail compose window (new tab) on desktop, or the phone's email app on mobile, with the subject and message filled in. The confirmation message also offers the visitor's own email app and the plain address.
+- **Send Enquiry** sends the enquiry straight to `virasatsolutions.india@gmail.com`. The visitor stays on the page and sees a thank-you message.
 
-Optional: to have the email button deliver enquiries directly instead of opening an email app, create a free [Web3Forms](https://web3forms.com) access key for `virasatsolutions.india@gmail.com` and paste it into `SITE.accessKey` in `js/main.js`.
+How Send Enquiry works:
+
+1. The page runs a [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) check (usually invisible) to keep out spam bots.
+2. `js/main.js` posts the form as JSON to `https://forms.virasatsolutions.in`, a Cloudflare Worker whose code is in `worker/`.
+3. The Worker accepts requests only from this website, verifies the Turnstile token, validates the fields and emails the enquiry through Cloudflare Email Routing. Reply-To is the visitor's email (when given), so the client can just press Reply.
+4. If Turnstile cannot load or sending fails, the visitor is offered Gmail (desktop), their email app (phones) or WhatsApp instead.
+
+Cloudflare setup (already done once): the `virasatsolutions.in` DNS zone is on Cloudflare, the GitHub Pages records are **DNS only** (grey cloud), Email Routing is enabled with `virasatsolutions.india@gmail.com` as a verified destination, and the Turnstile widget allows `virasatsolutions.in` and `localhost`.
+
+Change and redeploy the Worker:
+
+```sh
+cd worker
+npx wrangler deploy                        # publish changes
+npx wrangler secret put TURNSTILE_SECRET   # only if the Turnstile secret key changes
+npx wrangler tail                          # watch live logs while testing
+```
 
 ## Adding a product photo
 

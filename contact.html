@@ -31,6 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ContactPage","@id":"https://virasatsolutions.in/contact.html#webpage","url":"https://virasatsolutions.in/contact.html","name":"Contact Virasat Solutions | Kharghar, Navi Mumbai","description":"Send an enquiry, call or WhatsApp +91 98117 52604, or email virasatsolutions.india@gmail.com. Valley Shilp, Sector 36, Kharghar, Navi Mumbai.","inLanguage":"en-IN","isPartOf":{"@id":"https://virasatsolutions.in/#website"},"about":{"@id":"https://virasatsolutions.in/#business"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://virasatsolutions.in/"},{"@type":"ListItem","position":2,"name":"Contact Us","item":"https://virasatsolutions.in/contact.html"}]}}]}</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -74,8 +75,9 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="index.html">Home</a>
+        <a href="about.html">About Virasat</a>
         <div class="has-sub">
-          <a href="collections.html">Collections <span class="caret" aria-hidden="true"></span></a>
+          <a href="collections.html">Collections We Care For <span class="caret" aria-hidden="true"></span></a>
           <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show Collections menu"><span class="caret" aria-hidden="true"></span></button>
           <div class="submenu">
             <a href="collections.html#records">Historical Records &amp; Documents</a>
@@ -88,7 +90,6 @@
             <a href="collections.html#other">Other Valuable Records</a>
           </div>
         </div>
-        <a href="about.html">About Virasat</a>
         <div class="has-sub">
           <a href="services.html">Services <span class="caret" aria-hidden="true"></span></a>
           <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show Services menu"><span class="caret" aria-hidden="true"></span></button>
@@ -113,6 +114,7 @@
             <a href="products.html#catalogue">Product Catalogue (PDF)</a>
           </div>
         </div>
+        <a href="index.html#why-choose-us">Why Choose Us</a>
         <a href="knowledge-centre.html">Knowledge Centre</a>
         <a href="contact.html" class="btn btn-navy btn-sm">Contact Us</a>
       </nav>
@@ -198,9 +200,10 @@
             <textarea id="message" name="message" rows="6" required placeholder="What would you like to store or preserve? Include sizes and quantities if you know them."></textarea>
             <small class="error" aria-live="polite"></small>
           </div>
+          <div class="cf-turnstile form-turnstile" data-sitekey="0x4AAAAAAHJkBhIrngLOZSXX" data-action="enquiry" data-theme="light" data-size="flexible" data-appearance="interaction-only" data-error-callback="vsTurnstileError"></div>
           <div class="form-actions">
             <button type="submit" name="via" value="whatsapp" class="btn btn-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.09c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.13.07-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg><span class="btn-label">Send on WhatsApp</span></button>
-            <button type="submit" name="via" value="email" class="btn btn-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><span class="btn-label">Send by Email</span><span class="spinner" aria-hidden="true"></span></button>
+            <button type="submit" name="via" value="email" class="btn btn-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><span class="btn-label">Send Enquiry</span><span class="spinner" aria-hidden="true"></span></button>
           </div>
           <p class="form-foot">We use your details only to respond to your enquiry.</p>
           <div class="form-status" role="status" aria-live="polite"></div>

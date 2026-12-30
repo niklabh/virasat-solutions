@@ -1,0 +1,28 @@
+# Cloudflare Worker that emails website enquiries to the business inbox.
+# Deploy from this folder:  npx wrangler deploy
+# Secret (once):            npx wrangler secret put TURNSTILE_SECRET
+name = "virasat-enquiry"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Served at https://forms.virasatsolutions.in (DNS record and certificate are created automatically).
+routes = [
+  { pattern = "forms.virasatsolutions.in", custom_domain = true }
+]
+
+# Cloudflare Email Routing: may only send to this verified destination address.
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "virasatsolutions.india@gmail.com"
+
+[vars]
+FROM_ADDRESS = "enquiry@virasatsolutions.in"
+TO_ADDRESS = "virasatsolutions.india@gmail.com"
+# Pages allowed to submit the form (browser Origin header).
+ALLOWED_ORIGINS = "https://virasatsolutions.in,https://www.virasatsolutions.in,http://localhost:8000,http://127.0.0.1:8000"
+# Hostnames the Turnstile widget may be solved on.
+ALLOWED_HOSTNAMES = "virasatsolutions.in,www.virasatsolutions.in,localhost,127.0.0.1"
+
+[observability]
+enabled = true

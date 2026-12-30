@@ -9,7 +9,7 @@ This is the plain static website for Virasat Solutions (HTML, CSS and vanilla JS
 - Keep **product specifications** (dimensions and materials supplied by the client, shown in `.spec-block` and `.spec` elements) separate from **general guidance** (the Knowledge Centre).
 - Avoid repeating the same content on one page.
 - **Design:** navy `#02283F`, matte gold `#C79A4B`, warm ivory and soft grey. Use the existing CSS variables and classes in `css/style.css` instead of new colours or inline styles. Keep the look minimal and premium.
-- **No shopping cart, prices or payment features.** The site works on enquiries only. The enquiry form has no server: it opens WhatsApp or the visitor's email app with the message filled in (or posts to Web3Forms if `SITE.accessKey` is set in `js/main.js`).
+- **No shopping cart, prices or payment features.** The site works on enquiries only. The enquiry form sends through a Cloudflare Worker in `worker/` (deploy with `npx wrangler deploy` from that folder; see README), or opens WhatsApp. The Worker is not part of GitHub Pages: changing it needs a separate deploy.
 - **Images:** convert to WebP (see `README.md`). Never commit the large originals. `clientdata/` is git-ignored and private.
 - When adding a page, copy an existing page as the starting point, add it to the nav and footer in `index.html` where relevant, run `scripts/sync-layout.py`, then run `python3 scripts/build-sitemap.py`.
 - Knowledge Centre articles are separate pages named `knowledge-<topic>.html`, each listed as a card in `knowledge-centre.html`.

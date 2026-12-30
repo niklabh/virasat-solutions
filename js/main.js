@@ -5,21 +5,24 @@
 /**
  * ENQUIRY FORM
  * ------------
- * The form has two buttons and needs no server:
+ * The form has two buttons:
  *   - "Send on WhatsApp" opens WhatsApp with the enquiry typed out, addressed to `whatsapp`.
- *   - "Send by Email" opens the visitor's email app with the enquiry addressed to `email`.
- * Optional: to have the email button deliver straight to the inbox instead (no email
- * app needed), get a free key at https://web3forms.com for `email` and paste it into
- * `accessKey`.
+ *   - "Send Enquiry" posts the enquiry to `enquiryEndpoint`, a Cloudflare Worker
+ *     (source in /worker) that checks Cloudflare Turnstile and emails it to `email`.
+ *     If that is unavailable, the visitor is offered Gmail (desktop), their email
+ *     app (phones) or WhatsApp instead.
  */
 const SITE = {
   email: "virasatsolutions.india@gmail.com",
   whatsapp: "919811752604",
-  accessKey: "",
-  endpoint: "https://api.web3forms.com/submit",
+  enquiryEndpoint: "https://forms.virasatsolutions.in",
 };
 
 document.documentElement.classList.add("js");
+
+// Turnstile calls this (data-error-callback) if the security check cannot run,
+// e.g. blocked by the network or an unlisted hostname. Returning true stops it throwing.
+window.vsTurnstileError = () => { window.vsTurnstileFailed = true; return true; };
 
 /* ---------- Active navigation ---------- */
 (() => {
@@ -216,10 +219,14 @@ if (form) {
       return;
     }
 
-    if (!SITE.accessKey) {
-      const su = encodeURIComponent(subject);
-      const body = encodeURIComponent(lines.join("\n"));
-      const mailto = `mailto:${SITE.email}?subject=${su}&body=${body}`;
+    // Fallback routes when direct sending is not possible.
+    const su = encodeURIComponent(subject);
+    const body = encodeURIComponent(lines.join("\n"));
+    const mailto = `mailto:${SITE.email}?subject=${su}&body=${body}`;
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}&su=${su}&body=${body}`;
+    const fallbackLinks = `<a href="${gmail}" target="_blank" rel="noopener">send it with Gmail</a>, <a href="${mailto}">use your email app</a>, or press <strong>Send on WhatsApp</strong>`;
+
+    const openEmailApp = () => {
       // Phones and tablets have a mail app set up, so use it. Desktops often
       // do not, so open a Gmail compose window in a new tab instead.
       const isPhone = window.matchMedia("(pointer: coarse)").matches ||
@@ -229,34 +236,41 @@ if (form) {
         showStatus("success", `Thank you, ${first}. Your email app should now open with your enquiry ready to send. If nothing opened, email us at <a href="mailto:${SITE.email}">${SITE.email}</a> or use <strong>Send on WhatsApp</strong> instead.`);
         return;
       }
-      const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}&su=${su}&body=${body}`;
       const win = window.open(gmail, "_blank");
       if (win) win.opener = null;
       else window.location.href = gmail;
       showStatus("success", `Thank you, ${first}. Gmail should now open in a new tab with your enquiry ready to send. Not using Gmail? <a href="${mailto}">Open in your email app</a>, email us at <a href="mailto:${SITE.email}">${SITE.email}</a>, or use <strong>Send on WhatsApp</strong>.`);
+    };
+
+    const token = String(fd.get("cf-turnstile-response") || "");
+    // Security check unavailable (script blocked, errored, or still no answer after
+    // 20 seconds): use Gmail or the email app instead so the visitor is never stuck.
+    const checkUnavailable = !window.turnstile || window.vsTurnstileFailed || performance.now() > 20000;
+    if (!SITE.enquiryEndpoint || (!token && checkUnavailable)) { openEmailApp(); return; }
+    if (!token) {
+      showStatus("error-msg", "Please wait a moment for the security check to finish, then press <strong>Send Enquiry</strong> again.");
       return;
     }
 
     emailBtn.classList.add("is-loading");
     emailBtn.disabled = true;
     try {
-      const payload = new FormData();
-      payload.append("access_key", SITE.accessKey);
-      payload.append("subject", subject);
-      payload.append("from_name", "Virasat Solutions website");
-      if (d.email) payload.append("replyto", d.email);
-      Object.entries(d).forEach(([k, v]) => payload.append(k, v));
-      const res = await fetch(SITE.endpoint, { method: "POST", body: payload, headers: { Accept: "application/json" } });
+      const res = await fetch(SITE.enquiryEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...d, turnstile: token }),
+      });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === false) throw new Error(json.message || `HTTP ${res.status}`);
+      if (!res.ok || !json.ok) throw new Error(json.error || `HTTP ${res.status}`);
       form.reset();
-      showStatus("success", `<strong>Thank you, ${first}.</strong> We have received your enquiry and will respond shortly.`);
+      showStatus("success", `<strong>Thank you, ${first}.</strong> Your enquiry has been sent to Virasat Solutions. We will get back to you by phone or email.`);
     } catch (err) {
       console.error("Enquiry form error:", err);
-      showStatus("error-msg", `Sorry, your message could not be sent just now. Please use <strong>Send on WhatsApp</strong> or email <a href="mailto:${SITE.email}">${SITE.email}</a>.`);
+      showStatus("error-msg", `Sorry, your enquiry could not be sent just now. Please ${fallbackLinks}.`);
     } finally {
       emailBtn.classList.remove("is-loading");
       emailBtn.disabled = false;
+      if (window.turnstile) window.turnstile.reset();
     }
   });
 }

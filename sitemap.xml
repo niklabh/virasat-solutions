@@ -7,8 +7,8 @@
     <priority>1.0</priority>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/clamshell-box-one-piece.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-polyester-handmade-paper.webp</image:loc></image:image>
-    <image:image><image:loc>https://virasatsolutions.in/assets/img/products/lift-off-lid-box.webp</image:loc></image:image>
-    <image:image><image:loc>https://virasatsolutions.in/assets/img/products/magazine-folder.webp</image:loc></image:image>
+    <image:image><image:loc>https://virasatsolutions.in/assets/img/products/clamshell-box-objects.webp</image:loc></image:image>
+    <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-a4-paper-pair.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/album-page-4x6-a.webp</image:loc></image:image>
   </url>
   <url>
@@ -47,7 +47,6 @@
     <priority>0.9</priority>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-a4-a.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-a4-b.webp</image:loc></image:image>
-    <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-polyester-handmade-paper.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-a4-opaque-a.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-a4-opaque-b.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/extra-large-sleeve.webp</image:loc></image:image>
@@ -136,6 +135,8 @@
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-4x6-b.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-5x7-6x8-a.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-5x7-6x8-b.webp</image:loc></image:image>
+    <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-a4-a.webp</image:loc></image:image>
+    <image:image><image:loc>https://virasatsolutions.in/assets/img/products/sleeve-a4-b.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/album-page-4x6-a.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/album-page-4x6-b.webp</image:loc></image:image>
     <image:image><image:loc>https://virasatsolutions.in/assets/img/products/album-page-5x7-6x8-a.webp</image:loc></image:image>
