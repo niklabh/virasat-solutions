@@ -294,6 +294,7 @@ ul, ol { padding-left: 1.2em; }
 .split.top { align-items: start; }
 .split-media { position: relative; }
 .split-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.split-media.uncropped img { aspect-ratio: auto; height: auto; }
 .split-media::after {
   content: ""; position: absolute; inset: 18px -18px -18px 18px;
   border: 1px solid var(--gold); z-index: -1;
