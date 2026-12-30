@@ -217,9 +217,23 @@ if (form) {
     }
 
     if (!SITE.accessKey) {
-      const href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-      window.location.href = href;
-      showStatus("success", `Thank you, ${first}. Your email app should now open with your enquiry ready to send. If nothing opened, email us at <a href="mailto:${SITE.email}">${SITE.email}</a> or use <strong>Send on WhatsApp</strong> instead.`);
+      const su = encodeURIComponent(subject);
+      const body = encodeURIComponent(lines.join("\n"));
+      const mailto = `mailto:${SITE.email}?subject=${su}&body=${body}`;
+      // Phones and tablets have a mail app set up, so use it. Desktops often
+      // do not, so open a Gmail compose window in a new tab instead.
+      const isPhone = window.matchMedia("(pointer: coarse)").matches ||
+        /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+      if (isPhone) {
+        window.location.href = mailto;
+        showStatus("success", `Thank you, ${first}. Your email app should now open with your enquiry ready to send. If nothing opened, email us at <a href="mailto:${SITE.email}">${SITE.email}</a> or use <strong>Send on WhatsApp</strong> instead.`);
+        return;
+      }
+      const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE.email)}&su=${su}&body=${body}`;
+      const win = window.open(gmail, "_blank");
+      if (win) win.opener = null;
+      else window.location.href = gmail;
+      showStatus("success", `Thank you, ${first}. Gmail should now open in a new tab with your enquiry ready to send. Not using Gmail? <a href="${mailto}">Open in your email app</a>, email us at <a href="mailto:${SITE.email}">${SITE.email}</a>, or use <strong>Send on WhatsApp</strong>.`);
       return;
     }
 

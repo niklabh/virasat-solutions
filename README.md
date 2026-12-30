@@ -56,7 +56,7 @@ Pushing to `main` publishes the site automatically through GitHub Pages.
 GitHub Pages cannot run server code, so the form has two buttons and needs no backend:
 
 - **Send on WhatsApp** opens WhatsApp (app or web) with the enquiry typed out, ready to send to +91 98117 52604.
-- **Send by Email** opens the visitor's email app with the subject and message filled in.
+- **Send by Email** opens a Gmail compose window (new tab) on desktop, or the phone's email app on mobile, with the subject and message filled in. The confirmation message also offers the visitor's own email app and the plain address.
 
 Optional: to have the email button deliver enquiries directly instead of opening an email app, create a free [Web3Forms](https://web3forms.com) access key for `virasatsolutions.india@gmail.com` and paste it into `SITE.accessKey` in `js/main.js`.
 
