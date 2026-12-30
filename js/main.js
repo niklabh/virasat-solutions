@@ -3,20 +3,20 @@
    ========================================================= */
 
 /**
- * ENQUIRY FORM DELIVERY
- * ---------------------
- * GitHub Pages cannot run server code, so form submissions go to a
- * free form service. To activate:
- *   1. Go to https://web3forms.com, enter virasatsolutions.india@gmail.com
- *      and copy the Access Key that is emailed to you.
- *   2. Paste it into `accessKey` below and publish.
- * Until a key is set, "Send Enquiry" opens the visitor's email app with
- * the enquiry pre-filled and addressed to `email`.
+ * ENQUIRY FORM
+ * ------------
+ * The form has two buttons and needs no server:
+ *   - "Send on WhatsApp" opens WhatsApp with the enquiry typed out, addressed to `whatsapp`.
+ *   - "Send by Email" opens the visitor's email app with the enquiry addressed to `email`.
+ * Optional: to have the email button deliver straight to the inbox instead (no email
+ * app needed), get a free key at https://web3forms.com for `email` and paste it into
+ * `accessKey`.
  */
 const SITE = {
+  email: "virasatsolutions.india@gmail.com",
+  whatsapp: "919811752604",
   accessKey: "",
   endpoint: "https://api.web3forms.com/submit",
-  email: "virasatsolutions.india@gmail.com",
 };
 
 document.documentElement.classList.add("js");
@@ -24,11 +24,12 @@ document.documentElement.classList.add("js");
 /* ---------- Active navigation ---------- */
 (() => {
   const page = location.pathname.split("/").pop() || "index.html";
-  const productPages = ["archival-boxes.html", "folders-enclosures.html", "photo-storage.html"];
+  const productPages = ["archival-boxes.html", "folders-enclosures.html", "photo-storage.html", "materials.html", "standard-dimensions.html"];
   document.querySelectorAll(".site-nav a, .subnav a").forEach((a) => {
     const href = a.getAttribute("href");
     if (href === page || (href === "index.html" && page === "")) a.setAttribute("aria-current", "page");
     if (href === "products.html" && productPages.includes(page)) a.setAttribute("aria-current", "page");
+    if (href === "knowledge-centre.html" && page.startsWith("knowledge-")) a.setAttribute("aria-current", "page");
   });
 })();
 
@@ -50,6 +51,13 @@ if (toggle && nav) {
   toggle.addEventListener("click", () => setNav(toggle.getAttribute("aria-expanded") !== "true"));
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) setNav(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setNav(false); });
+  // On small screens each dropdown opens and closes with its own arrow button.
+  nav.querySelectorAll(".sub-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const open = btn.parentElement.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
 }
 
 /* ---------- Reveal on scroll ---------- */
@@ -71,7 +79,7 @@ if ("IntersectionObserver" in window) {
 }
 
 /* ---------- Section sub-navigation highlight (product & knowledge pages) ---------- */
-const spyLinks = [...document.querySelectorAll(".subnav a[href^='#'], .kc-toc a[href^='#']")];
+const spyLinks = [...document.querySelectorAll(".subnav a[href^='#']")];
 if (spyLinks.length) {
   const targets = spyLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   const spy = () => {
@@ -128,7 +136,7 @@ document.querySelectorAll(".year").forEach((el) => { el.textContent = new Date()
 const form = document.getElementById("enquiry-form");
 if (form) {
   const statusBox = form.querySelector(".form-status");
-  const submitBtn = form.querySelector("button[type='submit']");
+  const emailBtn = form.querySelector("button[value='email']");
 
   // Prefill from "Enquire" buttons on product pages (?product=... or stored value)
   const params = new URLSearchParams(location.search);
@@ -140,11 +148,11 @@ if (form) {
 
   const validators = {
     name: (v) => (v.trim().length >= 2 ? "" : "Please enter your name."),
-    email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Please enter a valid email address."),
     phone: (v) => {
       const d = v.replace(/\D/g, "");
       return d.length >= 10 && d.length <= 13 ? "" : "Please enter a valid contact number.";
     },
+    email: (v) => (!v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Please check the email address."),
     message: (v) => (v.trim().length >= 10 ? "" : "Please describe your query (at least 10 characters)."),
   };
 
@@ -164,10 +172,6 @@ if (form) {
   });
 
   const showStatus = (type, html) => { statusBox.className = `form-status ${type}`; statusBox.innerHTML = html; };
-  const setLoading = (on) => {
-    submitBtn.classList.toggle("is-loading", on);
-    submitBtn.querySelector(".btn-label").textContent = on ? "Sending…" : "Send Enquiry";
-  };
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   form.addEventListener("submit", async (e) => {
@@ -179,40 +183,54 @@ if (form) {
     const ok = Object.keys(validators).map((n) => validateField(form.elements[n]));
     if (ok.includes(false)) { form.querySelector(".invalid input, .invalid textarea").focus(); return; }
 
+    const via = (e.submitter && e.submitter.value) || "whatsapp";
     const fd = new FormData(form);
     const d = {
       name: fd.get("name").trim(),
       organisation: (fd.get("organisation") || "").trim(),
-      email: fd.get("email").trim(),
       phone: fd.get("phone").trim(),
+      email: (fd.get("email") || "").trim(),
       interest: fd.get("interest") || "",
       message: fd.get("message").trim(),
     };
-    const subject = `Website enquiry: ${d.name}${d.organisation ? ` (${d.organisation})` : ""}`;
     const first = esc(d.name.split(" ")[0]);
+    const subject = `Website enquiry: ${d.name}${d.organisation ? ` (${d.organisation})` : ""}`;
+    const details = [
+      `Name: ${d.name}`,
+      d.organisation && `Organisation: ${d.organisation}`,
+      `Contact no.: ${d.phone}`,
+      d.email && `Email: ${d.email}`,
+      d.interest && `Enquiry about: ${d.interest}`,
+    ].filter(Boolean);
+    const lines = [...details, "", d.message];
 
-    if (!SITE.accessKey) {
-      const body = [
-        `Name: ${d.name}`,
-        `Organisation: ${d.organisation || "-"}`,
-        `Email: ${d.email}`,
-        `Contact no.: ${d.phone}`,
-        `Enquiry about: ${d.interest || "-"}`,
-        "",
-        d.message,
-      ].join("\n");
-      window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showStatus("success", `Thank you, ${first}. Your email app should now open with your enquiry ready to send. If it does not, please write to <a href="mailto:${SITE.email}">${SITE.email}</a>.`);
+    if (via === "whatsapp") {
+      const text = ["Hello Virasat Solutions, I have an enquiry from your website.", "", ...lines].join("\n");
+      const url = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+      // No "noopener" feature here: with it, window.open always returns null,
+      // which would make the fallback navigate this page as well.
+      const win = window.open(url, "_blank");
+      if (win) win.opener = null;
+      else window.location.href = url;
+      showStatus("success", `Thank you, ${first}. WhatsApp should now open with your enquiry typed out: just press <strong>Send</strong>. If it did not open, <a href="${url}" target="_blank" rel="noopener">tap here</a>.`);
       return;
     }
 
-    setLoading(true);
+    if (!SITE.accessKey) {
+      const href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      window.location.href = href;
+      showStatus("success", `Thank you, ${first}. Your email app should now open with your enquiry ready to send. If nothing opened, email us at <a href="mailto:${SITE.email}">${SITE.email}</a> or use <strong>Send on WhatsApp</strong> instead.`);
+      return;
+    }
+
+    emailBtn.classList.add("is-loading");
+    emailBtn.disabled = true;
     try {
       const payload = new FormData();
       payload.append("access_key", SITE.accessKey);
       payload.append("subject", subject);
       payload.append("from_name", "Virasat Solutions website");
-      payload.append("replyto", d.email);
+      if (d.email) payload.append("replyto", d.email);
       Object.entries(d).forEach(([k, v]) => payload.append(k, v));
       const res = await fetch(SITE.endpoint, { method: "POST", body: payload, headers: { Accept: "application/json" } });
       const json = await res.json().catch(() => ({}));
@@ -221,9 +239,10 @@ if (form) {
       showStatus("success", `<strong>Thank you, ${first}.</strong> We have received your enquiry and will respond shortly.`);
     } catch (err) {
       console.error("Enquiry form error:", err);
-      showStatus("error-msg", `Sorry, your message could not be sent just now. Please email <a href="mailto:${SITE.email}">${SITE.email}</a> or message us on WhatsApp.`);
+      showStatus("error-msg", `Sorry, your message could not be sent just now. Please use <strong>Send on WhatsApp</strong> or email <a href="mailto:${SITE.email}">${SITE.email}</a>.`);
     } finally {
-      setLoading(false);
+      emailBtn.classList.remove("is-loading");
+      emailBtn.disabled = false;
     }
   });
 }

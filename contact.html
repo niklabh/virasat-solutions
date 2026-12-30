@@ -74,14 +74,43 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main">
         <a href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="services.html">Services</a>
+        <div class="has-sub">
+          <a href="collections.html">Collections <span class="caret" aria-hidden="true"></span></a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show Collections menu"><span class="caret" aria-hidden="true"></span></button>
+          <div class="submenu">
+            <a href="collections.html#records">Historical Records &amp; Documents</a>
+            <a href="collections.html#photographs">Photographs &amp; Negatives</a>
+            <a href="collections.html#maps">Maps, Plans, Posters &amp; Newspapers</a>
+            <a href="collections.html#textiles">Textiles, Costumes &amp; Flags</a>
+            <a href="collections.html#artworks">Artworks &amp; Museum Objects</a>
+            <a href="collections.html#prints">Lithographs &amp; Other Prints</a>
+            <a href="collections.html#paintings">Paintings</a>
+            <a href="collections.html#other">Other Valuable Records</a>
+          </div>
+        </div>
+        <a href="about.html">About Virasat</a>
+        <div class="has-sub">
+          <a href="services.html">Services <span class="caret" aria-hidden="true"></span></a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show Services menu"><span class="caret" aria-hidden="true"></span></button>
+          <div class="submenu">
+            <a href="services.html#consultancy">Preservation Consultancy &amp; Advisory</a>
+            <a href="services.html#assessment">Collection Storage Assessment</a>
+            <a href="services.html#storage">Standard &amp; Customised Archival Storage</a>
+            <a href="services.html#material-advice">Preservation Material Recommendations</a>
+            <a href="services.html#conservation">Conservation of Paper-based Materials</a>
+            <a href="services.html#cataloguing">Documentation &amp; Cataloguing</a>
+          </div>
+        </div>
         <div class="has-sub">
           <a href="products.html">Products <span class="caret" aria-hidden="true"></span></a>
+          <button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show Products menu"><span class="caret" aria-hidden="true"></span></button>
           <div class="submenu">
-            <a href="archival-boxes.html">Archival Storage Boxes</a>
-            <a href="folders-enclosures.html">Folders, Envelopes &amp; Enclosures</a>
+            <a href="archival-boxes.html">Archival Boxes &amp; Storage Systems</a>
+            <a href="folders-enclosures.html">Sleeves, Folders &amp; Envelopes</a>
             <a href="photo-storage.html">Photograph &amp; Film Storage</a>
+            <a href="materials.html">Materials &amp; Technical Specifications</a>
+            <a href="standard-dimensions.html">Standard Dimensions</a>
+            <a href="products.html#catalogue">Product Catalogue (PDF)</a>
           </div>
         </div>
         <a href="knowledge-centre.html">Knowledge Centre</a>
@@ -128,7 +157,7 @@
 
         <form class="form-card reveal" id="enquiry-form" novalidate>
           <h2>Enquiry form</h2>
-          <p class="sub">For product quotations and customised requirements. Fields marked <span class="req">*</span> are required.</p>
+          <p class="sub">Fill in your details, then send the enquiry on WhatsApp or by email, whichever is easier for you. Fields marked <span class="req">*</span> are required.</p>
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="field-row">
@@ -144,13 +173,13 @@
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="email">Email <span class="req">*</span></label>
-              <input id="email" name="email" type="email" autocomplete="email" required />
+              <label for="phone">Contact number <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
               <small class="error" aria-live="polite"></small>
             </div>
             <div class="field">
-              <label for="phone">Contact number <span class="req">*</span></label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required />
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" />
               <small class="error" aria-live="polite"></small>
             </div>
           </div>
@@ -158,14 +187,10 @@
             <label for="interest">Enquiry about</label>
             <select id="interest" name="interest">
               <option value="">Select (optional)</option>
-              <option>Archival storage boxes</option>
-              <option>Folders, envelopes &amp; enclosures</option>
-              <option>Photograph &amp; film storage</option>
-              <option>Customised / oversized enclosure</option>
-              <option>Preservation consultancy or storage assessment</option>
-              <option>Paper conservation</option>
-              <option>Metadata &amp; cataloguing</option>
-              <option>Other</option>
+              <option>Archival Boxes &amp; Storage Systems</option>
+              <option>Sleeves, Folders &amp; Envelopes</option>
+              <option>Photograph &amp; Film Storage</option>
+              <option>Others</option>
             </select>
           </div>
           <div class="field">
@@ -173,7 +198,10 @@
             <textarea id="message" name="message" rows="6" required placeholder="What would you like to store or preserve? Include sizes and quantities if you know them."></textarea>
             <small class="error" aria-live="polite"></small>
           </div>
-          <button type="submit" class="btn btn-navy btn-block"><span class="btn-label">Send Enquiry</span><span class="spinner" aria-hidden="true"></span></button>
+          <div class="form-actions">
+            <button type="submit" name="via" value="whatsapp" class="btn btn-whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.09c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.13.07-1.82-.11a16.6 16.6 0 0 1-1.65-.61c-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.62-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg><span class="btn-label">Send on WhatsApp</span></button>
+            <button type="submit" name="via" value="email" class="btn btn-navy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><span class="btn-label">Send by Email</span><span class="spinner" aria-hidden="true"></span></button>
+          </div>
           <p class="form-foot">We use your details only to respond to your enquiry.</p>
           <div class="form-status" role="status" aria-live="polite"></div>
         </form>
@@ -203,7 +231,8 @@
       <div>
         <h2 class="footer-title">Explore</h2>
         <ul>
-          <li><a href="about.html">About Us</a></li>
+          <li><a href="about.html">About Virasat</a></li>
+          <li><a href="collections.html">Collections We Care For</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="knowledge-centre.html">Knowledge Centre</a></li>
           <li><a href="knowledge-centre.html#glossary">Glossary</a></li>
@@ -213,10 +242,11 @@
       <div>
         <h2 class="footer-title">Products</h2>
         <ul>
-          <li><a href="archival-boxes.html">Archival Storage Boxes</a></li>
-          <li><a href="folders-enclosures.html">Folders &amp; Enclosures</a></li>
+          <li><a href="archival-boxes.html">Archival Boxes &amp; Storage Systems</a></li>
+          <li><a href="folders-enclosures.html">Sleeves, Folders &amp; Envelopes</a></li>
           <li><a href="photo-storage.html">Photograph &amp; Film Storage</a></li>
-          <li><a href="products.html#materials">Material Options</a></li>
+          <li><a href="materials.html">Materials &amp; Specifications</a></li>
+          <li><a href="standard-dimensions.html">Standard Dimensions</a></li>
           <li><a class="footer-catalogue" href="assets/docs/virasat-solutions-product-catalogue.pdf" download="Virasat-Solutions-Product-Catalogue.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>Product Catalogue (PDF)</a></li>
         </ul>
       </div>

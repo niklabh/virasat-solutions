@@ -7,23 +7,38 @@ Static website for **Virasat Solutions**: archival storage materials, customised
 | Page | File |
 | --- | --- |
 | Home | `index.html` |
-| About Us (vision, mission, objectives, registration certificate) | `about.html` |
+| Collections we care for | `collections.html` |
+| About Virasat (who we are, proprietor, registration) | `about.html` |
 | Services | `services.html` |
-| Products hub and material options | `products.html` |
-| Archival storage boxes and standard sizes | `archival-boxes.html` |
-| Folders, envelopes and enclosures | `folders-enclosures.html` |
-| Photograph and film storage (sleeves, album pages) | `photo-storage.html` |
-| Knowledge Centre (articles and glossary) | `knowledge-centre.html` |
+| Products hub and catalogue PDF | `products.html` |
+| Archival boxes and storage systems | `archival-boxes.html` |
+| Sleeves, folders and envelopes | `folders-enclosures.html` |
+| Photograph and film storage | `photo-storage.html` |
+| Materials and technical specifications | `materials.html` |
+| Standard dimensions | `standard-dimensions.html` |
+| Knowledge Centre (article index and glossary) | `knowledge-centre.html` |
+| Knowledge Centre articles | `knowledge-*.html` |
 | Contact (form, map, WhatsApp) | `contact.html` |
 | Not-found page | `404.html` |
 
 - `css/style.css`: all styles
 - `js/main.js`: navigation, lightbox and enquiry form (the form settings are at the top of this file)
 - `assets/img/products/`: product photos (`name.webp` is the full image, `name-sm.webp` the thumbnail)
-- `assets/img/brand/`: logo, social-share image and registration certificate image
-- `assets/docs/`: registration certificate PDF
+- `assets/img/brand/`: logo and default social-share image
+- `assets/img/og/`: per-page social-share images (1200×630 JPEG)
+- `assets/docs/`: product catalogue PDF
+- `scripts/sync-layout.py`: copies the header and footer from `index.html` into every other page
+- `scripts/build-sitemap.py`: rebuilds `sitemap.xml` (pages plus product photos)
 - `CNAME`: custom domain for GitHub Pages
 - `clientdata/`: original client files. This folder is git-ignored and never published.
+
+## Changing the header or footer
+
+The header and footer are copied into every page. Edit them in `index.html`, then run:
+
+```sh
+python3 scripts/sync-layout.py
+```
 
 ## Preview locally
 
@@ -38,12 +53,12 @@ Pushing to `main` publishes the site automatically through GitHub Pages.
 
 ## Enquiry form
 
-GitHub Pages cannot run server code, so the form uses [Web3Forms](https://web3forms.com):
+GitHub Pages cannot run server code, so the form has two buttons and needs no backend:
 
-1. Create an access key for `virasatsolutions.india@gmail.com`.
-2. Paste it into `SITE.accessKey` in `js/main.js`.
+- **Send on WhatsApp** opens WhatsApp (app or web) with the enquiry typed out, ready to send to +91 98117 52604.
+- **Send by Email** opens the visitor's email app with the subject and message filled in.
 
-Until a key is set, the form opens the visitor's email app with the enquiry pre-filled.
+Optional: to have the email button deliver enquiries directly instead of opening an email app, create a free [Web3Forms](https://web3forms.com) access key for `virasatsolutions.india@gmail.com` and paste it into `SITE.accessKey` in `js/main.js`.
 
 ## Adding a product photo
 
@@ -52,4 +67,4 @@ magick "original.png" -resize "1200x1200>" -strip -quality 80 assets/img/product
 magick "original.png" -resize "640x640>"  -strip -quality 76 assets/img/products/my-product-sm.webp
 ```
 
-Then replace the `placeholder` block in the product card with an image (copy an existing card as a pattern).
+Then add the image to the product card (copy an existing card as a pattern) and run `python3 scripts/build-sitemap.py`.
